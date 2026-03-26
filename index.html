@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<!--
+    Ramy Khalid Adly Nasif - Personal Portfolio
+    Software Engineer | Flutter Developer | Full Stack
+    Production-ready | Pure HTML5, CSS3, Vanilla JavaScript
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ramy Khalid — Software Engineer & Flutter Developer. Portfolio showcasing projects in mobile development, web development, and system design.">
+    <meta name="author" content="Ramy Khalid Adly Nasif">
+    <meta name="keywords" content="Flutter Developer, Software Engineer, Dart, Java, Cairo Egypt, Mobile Development">
+    <title>Ramy Khalid | Software Engineer · Flutter Developer</title>
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📱</text></svg>">
+
+    <!-- Typography: DM Sans (clean) + IBM Plex Mono (technical) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+
+    <style>
+        /* ---- Hero Stats ---- */
+        .hero__stats {
+            display: flex;
+            gap: 2.5rem;
+            margin-top: 2rem;
+            animation: fadeUp 0.6s cubic-bezier(0.4,0,0.2,1) 0.25s forwards;
+            opacity: 0;
+        }
+        .hero__stat {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        .hero__stat-number {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #f8fafc;
+            line-height: 1;
+        }
+        .hero__stat-number span { color: #2563eb; }
+        .hero__stat-label {
+            font-size: 0.8rem;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-top: 0.25rem;
+        }
+
+        /* ---- Terminal Block ---- */
+        .terminal {
+            background: #0d1117;
+            border: 1px solid rgba(148,163,184,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.82rem;
+        }
+        .terminal__header {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.65rem 1rem;
+            background: #161b22;
+            border-bottom: 1px solid rgba(148,163,184,0.08);
+        }
+        .terminal__dot {
+            width: 11px; height: 11px;
+            border-radius: 50%;
+        }
+        .terminal__dot--red    { background: #ef4444; }
+        .terminal__dot--yellow { background: #f59e0b; }
+        .terminal__dot--green  { background: #22c55e; }
+        .terminal__title {
+            font-size: 0.72rem;
+            color: #64748b;
+            margin-left: 0.4rem;
+        }
+        .terminal__body { padding: 1rem 1.2rem; }
+        .terminal__line { margin-bottom: 0.35rem; }
+        .terminal__prompt { color: #2563eb; margin-right: 0.5rem; }
+        .terminal__output pre {
+            color: #94a3b8;
+            white-space: pre-wrap;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .terminal__output .key   { color: #7dd3fc; }
+        .terminal__output .val   { color: #86efac; }
+        .terminal__output .str   { color: #fca5a5; }
+        .terminal__output .brace { color: #f8fafc; }
+
+        /* ---- About Grid with terminal ---- */
+        .about__grid--ramy {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+        @media (max-width: 900px) {
+            .about__grid--ramy { grid-template-columns: 1fr; }
+        }
+
+        /* ---- Certifications mixed layout ---- */
+        .certifications__grid--ramy {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        .cert-card--text {
+            background: #1a2029;
+            border: 1px solid rgba(148,163,184,0.08);
+            border-radius: 8px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.25s cubic-bezier(0.4,0,0.2,1);
+        }
+        .cert-card--text:hover { border-color: rgba(37,99,235,0.4); }
+        .cert-card--text .cert-card__badge {
+            width: 36px; height: 36px;
+            background: rgba(37,99,235,0.12);
+            color: #2563eb;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+        .cert-card--text .cert-card__info h3 {
+            font-size: 0.95rem;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+        .cert-card--text .cert-card__info p {
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-top: 0.2rem;
+        }
+
+        /* ---- Image cert cards ---- */
+        .cert-card--image {
+            background: #1a2029;
+            border: 1px solid rgba(148,163,184,0.08);
+            border-radius: 8px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1rem;
+            transition: all 0.25s cubic-bezier(0.4,0,0.2,1);
+        }
+        .cert-card--image:hover { border-color: rgba(37,99,235,0.4); }
+        .cert-card--image img {
+            width: 100%; height: 160px;
+            object-fit: cover;
+            border-radius: 6px;
+            cursor: pointer;
+            border: 1px solid rgba(255,255,255,0.08);
+            transition: opacity 0.2s;
+        }
+        .cert-card--image img:hover { opacity: 0.8; }
+        .cert-card--image .cert-card__bottom {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        /* ---- Project images ---- */
+        .project-card__img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(255,255,255,0.06);
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== STICKY NAVIGATION ==================== -->
+    <header class="header" id="header">
+        <nav class="nav container">
+            <a href="#hero" class="nav__logo" style="display:flex; flex-direction:column; line-height:1.1; text-decoration:none;">
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:1.05rem;font-weight:700;color:#f8fafc;letter-spacing:0.08em;">RAMY</span>
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:0.6rem;font-weight:400;color:#2563eb;letter-spacing:0.25em;text-transform:uppercase;">software engineer</span>
+            </a>
+            <div class="nav__menu" id="nav-menu">
+                <ul class="nav__list">
+                    <li class="nav__item"><a href="#hero"           class="nav__link">Home</a></li>
+                    <li class="nav__item"><a href="#about"          class="nav__link">About</a></li>
+                    <li class="nav__item"><a href="#education"      class="nav__link">Education</a></li>
+                    <li class="nav__item"><a href="#skills"         class="nav__link">Skills</a></li>
+                    <li class="nav__item"><a href="#experience"     class="nav__link">Experience</a></li>
+                    <li class="nav__item"><a href="#projects"       class="nav__link">Projects</a></li>
+                    <li class="nav__item"><a href="#certifications" class="nav__link">Certifications</a></li>
+                    <li class="nav__item"><a href="#contact"        class="nav__link">Contact</a></li>
+                </ul>
+                <button class="nav__close" id="nav-close" aria-label="Close menu">&times;</button>
+            </div>
+            <button class="nav__toggle" id="nav-toggle" aria-label="Toggle menu">
+                <span class="nav__toggle-bar"></span>
+                <span class="nav__toggle-bar"></span>
+                <span class="nav__toggle-bar"></span>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- ==================== HERO ==================== -->
+        <section class="hero" id="hero">
+            <div class="hero__bg" aria-hidden="true"></div>
+            <div class="hero__content container">
+                <p class="hero__location">Cairo, Egypt</p>
+                <h1 class="hero__name">Ramy Khalid Adly Nasif</h1>
+                <h2 class="hero__title">Software Engineer · Flutter Developer</h2>
+                <p class="hero__summary">
+                    Computer Science student specializing in Flutter Development and Software Engineering.
+                    I build beautiful cross-platform mobile apps and scalable web applications
+                    that solve real-world problems.
+                </p>
+                <div class="hero__cta">
+                    <a href="#projects" class="btn btn--primary">View Projects</a>
+                    <a href="#contact"  class="btn btn--outline">Get in Touch</a>
+                </div>
+                <!-- Stats counter -->
+                <div class="hero__stats">
+                    <div class="hero__stat">
+                        <span class="hero__stat-number" id="stat-projects">0<span>+</span></span>
+                        <span class="hero__stat-label">Projects</span>
+                    </div>
+                    <div class="hero__stat">
+                        <span class="hero__stat-number" id="stat-langs">0<span>+</span></span>
+                        <span class="hero__stat-label">Languages</span>
+                    </div>
+                    <div class="hero__stat">
+                        <span class="hero__stat-number" id="stat-certs">0</span>
+                        <span class="hero__stat-label">Certifications</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero__scroll">
+                <span class="hero__scroll-text">Scroll</span>
+                <div class="hero__scroll-line"></div>
+            </div>
+        </section>
+
+        <!-- ==================== ABOUT ==================== -->
+        <section class="section about" id="about">
+            <div class="container">
+                <h2 class="section__title"><span class="section__num">01.</span> About Me</h2>
+                <div class="about__grid--ramy">
+                    <div class="about__content">
+                        <p class="about__text">
+                            I'm a <strong>Computer Science student</strong> at the Arabic Academy for Science, Technology &amp; Maritime Transport,
+                            with a deep passion for building technology that matters. My work sits at the intersection of
+                            <strong>Software Engineering</strong> and <strong>Mobile Development</strong> — combining clean
+                            architecture with polished cross-platform experiences.
+                        </p>
+                        <p class="about__text">
+                            Beyond coding, I thrive in leadership roles. As a university project leader, I've coordinated
+                            cross-functional teams, managed deadlines, and delivered applications under pressure.
+                            I believe great software is born from collaboration, clear architecture, and relentless iteration.
+                        </p>
+                        <div class="about__languages">
+                            <h4>Languages</h4>
+                            <ul>
+                                <li><span class="lang-dot"></span> Arabic (Native)</li>
+                                <li><span class="lang-dot"></span> English (Very Good)</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- Terminal Block -->
+                    <div>
+                        <div class="terminal">
+                            <div class="terminal__header">
+                                <span class="terminal__dot terminal__dot--red"></span>
+                                <span class="terminal__dot terminal__dot--yellow"></span>
+                                <span class="terminal__dot terminal__dot--green"></span>
+                                <span class="terminal__title">ramy@portfolio:~</span>
+                            </div>
+                            <div class="terminal__body">
+                                <div class="terminal__line">
+                                    <span class="terminal__prompt">$</span>cat about.json
+                                </div>
+                                <div class="terminal__output">
+<pre><span class="brace">{</span>
+  <span class="key">"name"</span>: <span class="str">"Ramy Khalid Adly Nasif"</span>,
+  <span class="key">"role"</span>: <span class="str">"Software Engineer &amp; Flutter Dev"</span>,
+  <span class="key">"education"</span>: <span class="str">"B.S. Computer Science"</span>,
+  <span class="key">"university"</span>: <span class="str">"AASTMT"</span>,
+  <span class="key">"interests"</span>: <span class="brace">[</span>
+    <span class="str">"Flutter &amp; Dart"</span>,
+    <span class="str">"Web Development"</span>,
+    <span class="str">"System Design"</span>,
+    <span class="str">"Cybersecurity"</span>
+  <span class="brace">]</span>,
+  <span class="key">"status"</span>: <span class="str">"Open to opportunities"</span>
+<span class="brace">}</span></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== EDUCATION ==================== -->
+        <section class="section education" id="education">
+            <div class="container">
+                <h2 class="section__title"><span class="section__num">02.</span> Education</h2>
+                <div class="education__card">
+                    <div class="education__header">
+                        <h3>B.S. Computer Science</h3>
+                        <span class="education__year">2023 – 2027</span>
+                    </div>
+                    <p class="education__institution">Arabic Academy for Science, Technology &amp; Maritime Transport</p>
+                    <div class="education__coursework">
+                        <h4>Relevant Coursework</h4>
+                        <ul class="education__list">
+                            <li>Software Engineering</li>
+                            <li>Data Structures &amp; Algorithms</li>
+                            <li>Advanced Programming</li>
+                            <li>Cyber Security</li>
+                            <li>Operating Systems</li>
+                            <li>Web Development</li>
+                            <li>Software Requirements Engineering</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SKILLS ==================== -->
+        <section class="section skills" id="skills">
+            <div class="container">
+                <h2 class="section__title"><span class="section__num">03.</span> Tech Stack</h2>
+                <div class="skills__grid">
+                    <div class="skill-card">
+                        <div class="skill-card__icon">📱</div>
+                        <h3>Mobile</h3>
+                        <ul>
+                            <li>Flutter</li>
+                            <li>Dart</li>
+                        </ul>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-card__icon">🎨</div>
+                        <h3>Frontend</h3>
+                        <ul>
+                            <li>HTML5</li>
+                            <li>CSS3</li>
+                            <li>JavaScript</li>
+                        </ul>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-card__icon">⚙️</div>
+                        <h3>Backend</h3>
+                        <ul>
+                            <li>PHP</li>
+                            <li>Node.js</li>
+                        </ul>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-card__icon">☕</div>
+                        <h3>OOP</h3>
+                        <ul>
+                            <li>Java</li>
+                            <li>Python</li>
+                        </ul>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-card__icon">🗄️</div>
+                        <h3>Database</h3>
+                        <ul>
+                            <li>MySQL</li>
+                            <li>SQL</li>
+                        </ul>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-card__icon">🛠️</div>
+                        <h3>Tools</h3>
+                        <ul>
+                            <li>Git</li>
+                            <li>GitHub</li>
+                            <li>Apache</li>
+                            <li>Tomcat</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== EXPERIENCE ==================== -->
+        <section class="section experience" id="experience">
+            <div class="container">
+                <h2 class="section__title"><span class="section__num">04.</span> Experience</h2>
+                <div class="timeline">
+                    <div class="timeline__item">
+                        <div class="timeline__marker"></div>
+                        <div class="timeline__content">
+                            <span class="timeline__date">University</span>
+                            <h3>Team Leader</h3>
+                            <p class="timeline__org">Fashion Consultancy Web Application</p>
+                            <ul class="timeline__list">
+                                <li>Led a team developing a fashion consultancy web application</li>
+                                <li>Managed task distribution and enforced deadlines</li>
+                                <li>Coordinated between developers and designers</li>
+                                <li>Contributed to frontend planning and backend logic</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PROJECTS ==================== -->
+        <section class="section projects" id="projects">
+            <div class="container">
+                <h2 class="section__title"><span class="section__num">05.</span> Featured Projects</h2>
+                <div class="projects__grid">
+
+                    <!-- Project 1 — reuse Yahia's football image -->
+                    <article class="project-card">
+                        <img src="lbsni.jpeg" alt="Fashion Consultancy Platform preview" class="project-card__img">
+                        <div class="project-card__top">
+                            <span class="project-card__icon">📁</span>
+                            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="project-card__github" aria-label="GitHub">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                            </a>
+                        </div>
+                        <h3>Fashion Consultancy Platform</h3>
+                        <p>Multi-page web platform connecting users with professional stylists. Led the team as Project Leader, managing task distribution and coordinating frontend architecture and backend logic under tight deadlines.</p>
+                        <ul class="project-card__tech">
+                            <li>HTML5</li>
+                            <li>CSS3</li>
+                            <li>JavaScript</li>
+                            <li>PHP</li>
+                        </ul>
+                    </article>
+
+                    <!-- Project 2 — reuse Yahia's pc2 image -->
+                    <article class="project-card">
+                        <img src="pcshop.jpeg" alt="Hardware Store System preview" class="project-card__img">
+                        <div class="project-card__top">
+                            <span class="project-card__icon">📁</span>
+                            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="project-card__github" aria-label="GitHub">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                            </a>
+                        </div>
+                        <h3>Hardware Store System</h3>
+                        <p>Complete OOP business simulation in Java. Implemented a full product management system with clean architecture using encapsulation, inheritance, and polymorphism for maintainable, scalable code.</p>
+                        <ul class="project-card__tech">
+                            <li>Java</li>
+                            <li>OOP</li>
+                            <li>System Design</li>
+                        </ul>
+                    </article>
+
+                    <!-- Project 3 — reuse Yahia's cs image -->
+                    <article class="project-card">
+                        <img src="css.jpeg" alt="Escape Room Game preview" class="project-card__img">
+                        <div class="project-card__top">
+                            <span class="project-card__icon">📁</span>
+                            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="project-card__github" aria-label="GitHub">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                            </a>
+                        </div>
+                        <h3>Escape Room Game (Cybersecurity)</h3>
+                        <p>Cybersecurity-themed escape room featuring level-based progression, decryption challenges, and progressive difficulty mechanics. Players navigate complex security puzzles that test cryptographic reasoning.</p>
+                        <ul class="project-card__tech">
+                            <li>Game Design</li>
+                            <li>Cryptography</li>
+                            <li>Level Design</li>
+                        </ul>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CERTIFICATIONS ==================== -->
+        <section class="section certifications" id="certifications">
+            <div class="container">
+                <h2 class="section__title"><span class="section__num">06.</span> Certifications</h2>
+                <div class="certifications__grid--ramy">
+
+                    <!-- Cert 1 — with image (replace ramy_cert1.jpg with actual file) -->
+                    <div class="cert-card--image">
+                        <img src="ramy_cert1.jpg" alt="CIB Human-Centric Skills Certificate"
+                             onclick="openCert('ramy_cert1.jpg')"
+                             onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
+                        <div class="cert-card__bottom">
+                            <span class="cert-card__badge">✓</span>
+                            <h3>Human-Centric Interpersonal Skills</h3>
+                        </div>
+                    </div>
+
+                    <!-- Cert 2 — with image (replace ramy_cert2.jpg with actual file) -->
+                    <div class="cert-card--image">
+                        <img src="ramy_cert2.jpg" alt="Sprints Introduction to Testing Certificate"
+                             onclick="openCert('ramy_cert2.jpg')"
+                             onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
+                        <div class="cert-card__bottom">
+                            <span class="cert-card__badge">✓</span>
+                            <h3>Introduction to Testing — Sprints</h3>
+                        </div>
+                    </div>
+
+                    <!-- Certs 3-6 — text only cards -->
+                    <div class="cert-card--text">
+                        <span class="cert-card__badge">✓</span>
+                        <div class="cert-card__info">
+                            <h3>Emerging Talent for the Future Workplace</h3>
+                            <p>CIB</p>
+                        </div>
+                    </div>
+
+                    <div class="cert-card--text">
+                        <span class="cert-card__badge">✓</span>
+                        <div class="cert-card__info">
+                            <h3>Digital Transformation &amp; Data Literacy</h3>
+                            <p>SAS &amp; CIB</p>
+                        </div>
+                    </div>
+
+                    <div class="cert-card--text">
+                        <span class="cert-card__badge">✓</span>
+                        <div class="cert-card__info">
+                            <h3>Financial Literacy &amp; Entrepreneurial Skills</h3>
+                            <p>LinkedIn &amp; CIB</p>
+                        </div>
+                    </div>
+
+                    <div class="cert-card--text">
+                        <span class="cert-card__badge">✓</span>
+                        <div class="cert-card__info">
+                            <h3>Python &amp; AI Course</h3>
+                            <p>Professional Certificate</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CERTIFICATE LIGHTBOX ==================== -->
+        <div id="cert-lightbox" onclick="closeCert()"
+             style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); z-index:9999; align-items:center; justify-content:center; padding:2rem; cursor:pointer;">
+            <div style="position:relative; max-width:800px; width:100%;">
+                <img id="cert-lightbox-img" src="" alt="Certificate"
+                     style="width:100%; border-radius:10px; box-shadow:0 24px 80px rgba(0,0,0,0.6);">
+                <button onclick="closeCert()"
+                        style="position:absolute; top:-14px; right:-14px; width:32px; height:32px; border-radius:50%; background:#ef4444; color:white; border:none; cursor:pointer; font-size:1rem; font-weight:bold;">✕</button>
+            </div>
+        </div>
+
+        <!-- ==================== CONTACT ==================== -->
+        <section class="section contact" id="contact">
+            <div class="container">
+                <h2 class="section__title"><span class="section__num">07.</span> Get In Touch</h2>
+                <p class="contact__intro">Interested in collaborating or have an opportunity? I'd love to hear from you.</p>
+
+                <div class="contact__links">
+                    <a href="mailto:fady.khalid18@gmail.com" class="contact__link">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        <span>fady.khalid18@gmail.com</span>
+                    </a>
+                    <a href="tel:+2001228234934" class="contact__link">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        <span>01228234934</span>
+                    </a>
+                    <a href="https://www.linkedin.com/in/ramy-khalid-85b006315" target="_blank" rel="noopener noreferrer" class="contact__link">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                        <span>LinkedIn</span>
+                    </a>
+                </div>
+
+                <form class="contact__form" id="contact-form" novalidate>
+                    <div class="form__row">
+                        <div class="form__group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" name="name" required placeholder="Your name" autocomplete="name">
+                        </div>
+                        <div class="form__group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required placeholder="your@email.com" autocomplete="email">
+                        </div>
+                    </div>
+                    <div class="form__group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" name="subject" required placeholder="Project Collaboration">
+                    </div>
+                    <div class="form__group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" required placeholder="Tell me about your project or opportunity..."></textarea>
+                    </div>
+                    <div id="form-message" class="form__message" role="alert" aria-live="polite"></div>
+                    <button type="submit" class="btn btn--primary btn--full">Send Message</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer__built">Designed &amp; Built by Ramy Khalid Adly Nasif</p>
+            <p class="footer__copy">&copy; 2026 · Cairo, Egypt</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+
+    <!-- Lightbox helpers (same as Yahia's) -->
+    <script>
+        function openCert(src) {
+            const lb = document.getElementById('cert-lightbox');
+            document.getElementById('cert-lightbox-img').src = src;
+            lb.style.display = 'flex';
+        }
+        function closeCert() {
+            document.getElementById('cert-lightbox').style.display = 'none';
+        }
+
+        // Hero stats counter
+        function animateCounter(el, target, duration) {
+            let start = 0;
+            const step = Math.ceil(target / (duration / 16));
+            const timer = setInterval(function () {
+                start += step;
+                if (start >= target) { start = target; clearInterval(timer); }
+                // preserve inner <span> for "+" suffix
+                const suffix = el.querySelector('span');
+                el.firstChild.textContent = start;
+                if (!suffix) return;
+                el.appendChild(suffix);
+            }, 16);
+        }
+
+        window.addEventListener('load', function () {
+            setTimeout(function () {
+                animateCounter(document.getElementById('stat-projects'), 3, 600);
+                animateCounter(document.getElementById('stat-langs'),   8, 700);
+                animateCounter(document.getElementById('stat-certs'),   6, 800);
+            }, 400);
+        });
+    </script>
+</body>
+</html>
